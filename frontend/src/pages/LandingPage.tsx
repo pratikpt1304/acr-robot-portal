@@ -3,10 +3,14 @@ import {
   ArrowRight,
   Bot,
   Camera,
-  Cpu,
+  CheckCircle2,
+  Eye,
+  HeartHandshake,
   Lock,
+  MessageSquareText,
   ShieldCheck,
   Smartphone,
+  WifiOff,
   Zap,
 } from 'lucide-react';
 import { BeaconPulse, ScanLoader, WaveEqualizer } from '../components/Loaders';
@@ -16,42 +20,79 @@ interface LandingPageProps {
   onOpenLogin: () => void;
 }
 
+const pillars = [
+  {
+    icon: MessageSquareText,
+    title: 'Listens & Understands',
+    desc: 'Understands natural everyday instructions and follow-up questions — not just rigid fixed commands.',
+  },
+  {
+    icon: Eye,
+    title: 'Sees & Moves Safely',
+    desc: 'Combines camera perception and obstacle interlocks so physical safety always takes priority over speed.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Reports Honestly',
+    desc: 'Shows real sensor health and clearly marks missing readings as Unavailable — never guesses or invents data.',
+  },
+];
+
 const features = [
   {
-    icon: ShieldCheck,
-    title: 'Deterministic Safety',
-    accent: '#FF453A',
-    desc: 'Latching E-stop, 500 ms watchdog, speed caps, and independent obstacle interlock run outside the AI layer.',
-  },
-  {
     icon: Bot,
-    title: 'Grounded AI Assistant',
+    title: 'Natural-Language AI Assistant',
     accent: '#0A84FF',
-    desc: 'Natural-language tool calling via Gemini with an offline fallback. Asks for clarification before ambiguous moves.',
+    desc: 'Accepts everyday speech or text, asks clarifying questions when an instruction is ambiguous, and plans multi-step tasks with live progress.',
   },
   {
-    icon: Zap,
-    title: 'Zero Fake Telemetry',
-    accent: '#30D158',
-    desc: 'Every sensor field tracks explicit availability. Unconnected hardware honestly reports Unavailable — never guessed.',
+    icon: ShieldCheck,
+    title: 'Multi-Layer Safety Protection',
+    accent: '#FF453A',
+    desc: 'Latching emergency stop, automatic 500 ms signal-loss watchdog, hard speed limits, and independent obstacle stopping.',
   },
   {
     icon: Camera,
-    title: 'Vision & Auto-Pause',
+    title: 'Live Vision & Perception',
     accent: '#64D2FF',
-    desc: 'Live MJPEG streaming with optional OpenCV + YOLO hook. Vision-dependent tasks pause automatically on camera loss.',
+    desc: 'Streams live camera video with object detection overlays and automatically pauses vision-dependent tasks if the camera drops.',
   },
   {
-    icon: Cpu,
-    title: 'ESP32 UART Bridge',
-    accent: '#BF5AF2',
-    desc: 'Clean newline-delimited JSON serial protocol connecting Raspberry Pi 5 to a dedicated motor controller.',
+    icon: Zap,
+    title: 'Real-Time Health Monitoring',
+    accent: '#30D158',
+    desc: 'Tracks battery status (clearly labelled as estimated), per-wheel motor health, encoder feedback, and stall/overcurrent alerts.',
   },
   {
     icon: Smartphone,
-    title: 'Installable Liquid Glass PWA',
+    title: 'Desktop & Mobile Control App',
     accent: '#FF9F0A',
-    desc: 'Apple dark glass design built for desktop & phone with an expanding dock and one-tap home-screen install.',
+    desc: 'Responsive Apple dark-glass interface with keyboard driving, touch joystick, and one-tap home-screen PWA installation.',
+  },
+  {
+    icon: WifiOff,
+    title: 'Works Offline When Needed',
+    accent: '#BF5AF2',
+    desc: 'Core driving, emergency stop, status monitoring, and essential commands keep working reliably even without cloud or internet access.',
+  },
+];
+
+const impactItems = [
+  {
+    problem: 'Traditional RC & fixed-command robots',
+    solution: 'Replaced with a conversational companion that understands intent, handles paraphrases, and explains what it can or cannot do safely.',
+  },
+  {
+    problem: 'Unchecked AI motion risks',
+    solution: 'Resolved by separating AI decision-making from deterministic safety rules — E-stop and obstacle protection can never be bypassed.',
+  },
+  {
+    problem: 'Blind spots & misleading dashboards',
+    solution: 'Eliminated by surfacing real sensor status only; estimates are labelled and missing sensors immediately show Unavailable.',
+  },
+  {
+    problem: 'Cloud dependency & latency',
+    solution: 'Solved with local-network-first operation so manual control, monitoring, and safety stops stay responsive without the internet.',
   },
 ];
 
@@ -70,7 +111,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
         </div>
 
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-white/60">
+          <a href="#about" className="hover:text-white transition">What It Is</a>
           <a href="#features" className="hover:text-white transition">Features</a>
+          <a href="#impact" className="hover:text-white transition">How It Helps</a>
         </nav>
 
         <button
@@ -89,19 +132,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full apple-subcard text-xs font-medium text-white/80">
               <BeaconPulse color="#0A84FF" />
-              <span>Raspberry Pi 5 · Competition Robotics System</span>
+              <span>AI-Powered Intelligent Robotic Vehicle</span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.06] text-white">
               Meet ACR Rover.
               <br />
               <span className="bg-gradient-to-r from-[#64B5FF] via-[#0A84FF] to-[#5E5CE6] bg-clip-text text-transparent">
-                Intelligence that moves safely.
+                Smart control. Safe motion.
               </span>
             </h1>
 
             <p className="text-sm sm:text-base text-white/60 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Dedicated control portal and installable PWA built for our four-wheel AI robot — uniting natural-language task planning, deterministic hardware safety, real-time telemetry, and an Apple Dark Liquid Glass interface.
+              A four-wheel intelligent robotic companion built for our competition — combining natural-language voice intelligence, live computer vision, honest hardware monitoring, and safe local control in one seamless web app.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
@@ -119,13 +162,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-4 text-xs text-white/45">
               <span className="inline-flex items-center gap-2">
                 <WaveEqualizer active color="#0A84FF" />
-                AI Tool Calling
+                Conversational AI
               </span>
               <span className="inline-flex items-center gap-2">
                 <ScanLoader className="w-5 h-4 rounded" color="#64D2FF" />
-                Vision Ready
+                Live Vision
               </span>
-              <span className="font-mono text-[#30D158]">21/21 Safety Tests Passed</span>
+              <span className="font-mono text-[#30D158]">Safety-First Design</span>
             </div>
           </div>
 
@@ -137,12 +180,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
         </div>
       </section>
 
-      {/* Feature Grid */}
+      {/* What It Is */}
+      <section id="about" className="px-5 sm:px-8 py-14 max-w-6xl w-full mx-auto space-y-8">
+        <div className="text-center space-y-3 max-w-2xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#64B5FF]">What It Is</p>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            More than a remote-controlled car.
+          </h2>
+          <p className="text-sm text-white/60 leading-relaxed">
+            ACR Rover is an integrated AI and robotics platform that listens to natural instructions, inspects its surroundings, plans permitted tasks, moves safely under strict limits, and reports real status through speech and a unified dashboard.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {pillars.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="apple-card apple-card-3d p-6 space-y-3 text-center">
+              <div className="w-11 h-11 rounded-2xl bg-[#0A84FF]/15 border border-[#0A84FF]/30 text-[#64B5FF] mx-auto flex items-center justify-center">
+                <Icon className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-semibold text-white">{title}</h3>
+              <p className="text-xs sm:text-sm text-white/55 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Key Features */}
       <section id="features" className="px-5 sm:px-8 py-16 max-w-6xl w-full mx-auto space-y-10">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#64B5FF]">Capabilities</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#64B5FF]">Key Features</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-            Built like software. Engineered for hardware.
+            Everything needed for intelligent, reliable control.
           </h2>
         </div>
 
@@ -157,6 +225,36 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
               </div>
               <h3 className="text-base font-semibold tracking-tight text-white">{title}</h3>
               <p className="text-xs sm:text-sm text-white/55 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How It Helps & The Resolution It Brings */}
+      <section id="impact" className="px-5 sm:px-8 py-16 max-w-6xl w-full mx-auto space-y-10">
+        <div className="text-center space-y-3 max-w-2xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#30D158] flex items-center justify-center gap-1.5">
+            <HeartHandshake className="w-3.5 h-3.5" />
+            <span>How It Helps &amp; Impact</span>
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            Real problems. Practical solutions.
+          </h2>
+          <p className="text-sm text-white/60 leading-relaxed">
+            Built to make mobile robotics safer, easier to interact with, and dependable in real environments — whether assisting indoors, inspecting spaces, or demonstrating supervised autonomy.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {impactItems.map((item) => (
+            <div key={item.problem} className="apple-card apple-card-3d p-6 space-y-3">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FF453A]/15 text-[#FF6961] border border-[#FF453A]/25">
+                Challenge: {item.problem}
+              </span>
+              <p className="text-sm text-white/85 leading-relaxed flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#30D158] shrink-0 mt-0.5" />
+                <span>{item.solution}</span>
+              </p>
             </div>
           ))}
         </div>
