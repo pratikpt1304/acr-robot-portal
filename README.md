@@ -14,6 +14,8 @@ Built with a deterministic safety supervisor, allow-listed AI tool calling, hone
 ![PWA](https://img.shields.io/badge/PWA-Installable-0A84FF?logo=pwa&logoColor=white)
 ![Tests](https://img.shields.io/badge/pytest-21%20passed-30D158)
 
+**[🌐 Live Frontend & PWA Demo](https://acr.imtech-fy.workers.dev)** *(UI showcase — motor-control backend stays strictly local per safety rules)*
+
 </div>
 
 ---
