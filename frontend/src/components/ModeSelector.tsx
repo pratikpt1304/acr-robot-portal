@@ -14,6 +14,8 @@ export const ModeSelector: React.FC = () => {
   const mode = useRobotStore((s) => s.robotStatus?.mode ?? 'manual');
   const setRobotStatus = useRobotStore((s) => s.setRobotStatus);
 
+  const activeIndex = Math.max(0, modes.findIndex((m) => m.id === mode));
+
   const handleSelect = async (next: RobotMode) => {
     try {
       const res = await api.setMode(next);
@@ -28,11 +30,23 @@ export const ModeSelector: React.FC = () => {
       <div className="flex items-center justify-between text-xs text-white/50">
         <span className="font-medium">Control Mode</span>
         <span className="text-[#64B5FF] font-medium">
-          Authority: {modes.find((m) => m.id === mode)?.authority}
+          Authority: {modes[activeIndex]?.authority}
         </span>
       </div>
-      {/* Apple Liquid Glass Segmented Control */}
-      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl apple-subcard">
+
+      {/* Animated Elastic Sliding Segmented Control */}
+      <div className="relative grid grid-cols-3 p-1.5 rounded-2xl apple-subcard">
+        {/* Gliding active liquid-glass pill */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1.5 bottom-1.5 rounded-xl apple-btn-primary pointer-events-none"
+          style={{
+            width: 'calc((100% - 12px) / 3)',
+            transform: `translateX(calc(${activeIndex} * 100%))`,
+            transition: 'transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1)',
+            left: '6px',
+          }}
+        />
         {modes.map((m) => {
           const active = mode === m.id;
           return (
@@ -40,10 +54,8 @@ export const ModeSelector: React.FC = () => {
               key={m.id}
               type="button"
               onClick={() => handleSelect(m.id)}
-              className={`min-h-[44px] rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-sm font-medium ${
-                active
-                  ? 'apple-btn-primary'
-                  : 'apple-btn text-white/70 border-transparent shadow-none'
+              className={`relative z-10 min-h-[44px] rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 ${
+                active ? 'text-white' : 'text-white/60 hover:text-white/90'
               }`}
             >
               {m.icon}

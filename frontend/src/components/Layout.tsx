@@ -175,37 +175,54 @@ export const Layout: React.FC = () => {
           </div>
         </main>
 
-        {/* Mobile iOS Frosted Tab Bar (5 primary items: Overview, Drive, Assistant, Camera, More) */}
-        <nav
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 apple-glass border-t grid grid-cols-5"
-          style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 8px)', paddingTop: '8px' }}
+        {/* Mobile Floating Liquid-Glass Expanding-Tab Dock (04 Expanding Tab + 06 Icon Morph) */}
+        <div
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 flex justify-center px-3 pointer-events-none"
+          style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 12px)' }}
         >
-          {navItems.slice(0, 4).map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium transition ${
-                  isActive ? 'text-[#0A84FF]' : 'text-white/50'
-                }`
-              }
+          <nav className="pointer-events-auto apple-card rounded-full px-2 py-1.5 flex items-center gap-1 shadow-2xl">
+            {navItems.slice(0, 4).map(({ to, label, icon: Icon }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) =>
+                  `h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-300 ease-out overflow-hidden ${
+                    isActive
+                      ? 'apple-btn-primary px-4 text-white'
+                      : 'w-11 text-white/55 hover:text-white hover:bg-white/[0.08]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span
+                      className={`text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
+                        isActive ? 'max-w-[80px] opacity-100' : 'max-w-0 opacity-0 hidden'
+                      }`}
+                    >
+                      {label}
+                    </span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+            <button
+              type="button"
+              onClick={() => setMoreOpen(true)}
+              aria-label="More navigation"
+              className={`h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-300 ${
+                moreOpen
+                  ? 'apple-btn-primary px-4 text-white'
+                  : 'w-11 text-white/55 hover:text-white hover:bg-white/[0.08]'
+              }`}
             >
-              <Icon className="w-5 h-5" />
-              <span>{label}</span>
-            </NavLink>
-          ))}
-          <button
-            type="button"
-            onClick={() => setMoreOpen(true)}
-            className={`flex flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium transition ${
-              moreOpen ? 'text-[#0A84FF]' : 'text-white/50'
-            }`}
-          >
-            <MoreHorizontal className="w-5 h-5" />
-            <span>More</span>
-          </button>
-        </nav>
+              <MoreHorizontal className="w-4 h-4 shrink-0" />
+              {moreOpen && <span className="text-xs font-semibold">More</span>}
+            </button>
+          </nav>
+        </div>
       </div>
 
       {/* Mobile "More" Apple Liquid Glass Sheet (Power, Motors, Sensors, System, Install App, Sign Out) */}
