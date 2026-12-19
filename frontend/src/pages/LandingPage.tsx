@@ -55,14 +55,6 @@ const features = [
   },
 ];
 
-const pipeline = [
-  'React PWA',
-  'FastAPI + WS',
-  'Allow-Listed Tools',
-  'Safety Supervisor',
-  'ESP32 Motors',
-];
-
 export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
   return (
     <div className="min-h-screen text-[#f5f5f7] flex flex-col">
@@ -79,7 +71,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
 
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-white/60">
           <a href="#features" className="hover:text-white transition">Features</a>
-          <a href="#architecture" className="hover:text-white transition">Architecture</a>
         </nav>
 
         <button
@@ -168,35 +159,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
               <p className="text-xs sm:text-sm text-white/55 leading-relaxed">{desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Safety Architecture Strip */}
-      <section id="architecture" className="px-5 sm:px-8 py-14 max-w-6xl w-full mx-auto">
-        <div className="apple-card p-6 sm:p-10 space-y-6 text-center">
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#30D158]">Safety Pipeline</p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              AI proposes. The safety supervisor decides.
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-2">
-            {pipeline.map((step, i) => (
-              <React.Fragment key={step}>
-                <span className="apple-subcard px-4 py-2.5 text-xs sm:text-sm font-medium text-white/90">
-                  {step}
-                </span>
-                {i < pipeline.length - 1 && (
-                  <ArrowRight className="w-4 h-4 text-[#0A84FF] hidden sm:inline shrink-0" />
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-
-          <p className="text-xs text-white/45 max-w-xl mx-auto">
-            Private competition control interface with authenticated access over a trusted local network.
-          </p>
         </div>
       </section>
 
