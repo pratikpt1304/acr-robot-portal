@@ -1,0 +1,8 @@
+{
+  "name": "acr-robot-portal-root",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend ci && npm --prefix frontend run build",
+    "dev": "npm --prefix frontend run dev"
+  }
+}
