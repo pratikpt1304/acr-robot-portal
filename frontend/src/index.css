@@ -93,6 +93,26 @@ body::after {
   100% { transform: translateX(220%) skewX(-20deg); }
 }
 
+@keyframes loader-seg-fade {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 1; }
+}
+
+@keyframes loader-dot-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes loader-wave {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes loader-scan {
+  0%, 100% { top: 10%; opacity: 0.85; }
+  50% { top: 84%; opacity: 1; }
+}
+
 .animate-page-in {
   animation: page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

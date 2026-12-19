@@ -11,7 +11,6 @@ import {
   LogOut,
   MoreHorizontal,
   Radar,
-  Wifi,
   WifiOff,
   Wrench,
   X,
@@ -21,6 +20,7 @@ import { useRobotStore } from '../lib/store';
 import { connectWebSocket, disconnectWebSocket } from '../lib/ws';
 import { EStopButton } from './EStopButton';
 import { InstallAppButton } from './InstallAppButton';
+import { BeaconPulse } from './Loaders';
 
 const navItems = [
   { to: '/', label: 'Overview', icon: Activity },
@@ -126,13 +126,13 @@ export const Layout: React.FC = () => {
                   <span className="hidden sm:inline">Server Offline</span>
                 </span>
               ) : status?.simulation_mode ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.08] text-white/70 border border-white/15">
-                  <WifiOff className="w-3.5 h-3.5 text-[#FFB340]" />
+                <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.08] text-white/75 border border-white/15">
+                  <BeaconPulse color="#FF9F0A" />
                   <span className="hidden sm:inline">No Hardware Connected</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] border border-[#30D158]/25">
-                  <Wifi className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#30D158]/15 text-[#30D158] border border-[#30D158]/25">
+                  <BeaconPulse color="#30D158" />
                   <span className="hidden sm:inline tabular-nums">
                     Robot Online{pingMs !== null ? ` · ${pingMs} ms` : ''}
                   </span>

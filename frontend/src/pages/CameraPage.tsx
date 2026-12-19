@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Camera, Crosshair, Eye, EyeOff } from 'lucide-react';
+import { ScanLoader } from '../components/Loaders';
 import { useRobotStore } from '../lib/store';
 
 export const CameraPage: React.FC = () => {
@@ -98,11 +99,14 @@ export const CameraPage: React.FC = () => {
                 />
               </>
             ) : (
-              <div className="text-center space-y-1 p-4">
-                <p className="text-sm font-semibold text-red-300">Camera unavailable</p>
-                <p className="text-xs text-slate-500">
-                  Vision-dependent tasks are paused automatically while the camera feed is offline.
-                </p>
+              <div className="flex flex-col items-center text-center gap-3 p-6">
+                <ScanLoader className="w-16 h-12" color="#FF453A" />
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-[#FF6961]">Camera unavailable</p>
+                  <p className="text-xs text-white/45">
+                    No physical camera connected. Vision-dependent tasks stay paused safely.
+                  </p>
+                </div>
               </div>
             )}
           </div>

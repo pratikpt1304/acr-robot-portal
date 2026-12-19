@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bot, CheckCircle2, Mic, Send, ShieldAlert, XCircle } from 'lucide-react';
+import { BounceDots, WaveEqualizer } from '../components/Loaders';
 import { api } from '../lib/api';
 import { useRobotStore } from '../lib/store';
 import type { ActiveTask, AssistantMessage } from '../lib/types';
@@ -155,13 +156,14 @@ export const AssistantPage: React.FC = () => {
             {provider}
           </span>
           <span
-            className={`px-2.5 py-1 rounded-full border uppercase ${
-              assistantState === 'thinking'
-                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 animate-pulse'
-                : 'bg-surface-2 border-slate-700 text-slate-400'
+            className={`px-2.5 py-1 rounded-full border uppercase inline-flex items-center gap-2 ${
+              busy || listening || assistantState === 'thinking'
+                ? 'bg-[#0A84FF]/15 border-[#0A84FF]/40 text-[#64B5FF]'
+                : 'bg-white/[0.06] border-white/10 text-white/55'
             }`}
           >
-            {busy ? 'thinking' : assistantState}
+            <WaveEqualizer active={busy || listening || assistantState === 'thinking'} color="#64B5FF" />
+            <span>{listening ? 'listening' : busy ? 'thinking' : assistantState}</span>
           </span>
         </div>
       </div>
@@ -221,6 +223,14 @@ export const AssistantPage: React.FC = () => {
                 )}
               </div>
             ))}
+            {busy && (
+              <div className="flex items-start">
+                <div className="apple-subcard px-4 py-3 inline-flex items-center gap-2 text-xs text-white/60">
+                  <BounceDots color="#64B5FF" />
+                  <span>Thinking</span>
+                </div>
+              </div>
+            )}
             <div ref={bottomRef} />
           </div>
 

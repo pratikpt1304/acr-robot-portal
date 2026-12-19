@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Lock } from 'lucide-react';
+import { OrbitLoader } from '../components/Loaders';
 import { api } from '../lib/api';
 import { useRobotStore } from '../lib/store';
 
@@ -76,7 +77,7 @@ export const LoginPage: React.FC = () => {
             disabled={busy}
             className="w-full h-12 rounded-full apple-btn-primary disabled:opacity-50 font-semibold text-sm flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" />
+            {busy ? <OrbitLoader className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
             {busy ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
