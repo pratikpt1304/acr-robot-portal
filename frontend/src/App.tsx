@@ -15,19 +15,13 @@ import { SystemPage } from './pages/SystemPage';
 
 export const App: React.FC = () => {
   const token = useRobotStore((s) => s.token);
-  const enterPreviewMode = useRobotStore((s) => s.enterPreviewMode);
   const [showLogin, setShowLogin] = useState(false);
 
   if (!token) {
     if (showLogin) {
       return <LoginPage />;
     }
-    return (
-      <LandingPage
-        onOpenLogin={() => setShowLogin(true)}
-        onEnterPreview={enterPreviewMode}
-      />
-    );
+    return <LandingPage onOpenLogin={() => setShowLogin(true)} />;
   }
 
   return (

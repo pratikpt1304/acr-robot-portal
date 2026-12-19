@@ -4,7 +4,6 @@ import {
   Bot,
   Camera,
   Cpu,
-  Github,
   Lock,
   ShieldCheck,
   Smartphone,
@@ -15,7 +14,6 @@ import { Rover3DModel } from '../components/Rover3DModel';
 
 interface LandingPageProps {
   onOpenLogin: () => void;
-  onEnterPreview: () => void;
 }
 
 const features = [
@@ -65,7 +63,7 @@ const pipeline = [
   'ESP32 Motors',
 ];
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPreview }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
   return (
     <div className="min-h-screen text-[#f5f5f7] flex flex-col">
       {/* Sticky Frosted Glass Navbar */}
@@ -82,15 +80,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-white/60">
           <a href="#features" className="hover:text-white transition">Features</a>
           <a href="#architecture" className="hover:text-white transition">Architecture</a>
-          <a
-            href="https://github.com/pratikpt1304/acr-robot-portal"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-white transition flex items-center gap-1.5"
-          >
-            <Github className="w-3.5 h-3.5" />
-            GitHub
-          </a>
         </nav>
 
         <button
@@ -99,7 +88,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
           className="h-9 px-4 rounded-full apple-btn-primary text-xs font-semibold flex items-center gap-1.5"
         >
           <Lock className="w-3.5 h-3.5" />
-          <span>Open Portal</span>
+          <span>Sign In</span>
         </button>
       </header>
 
@@ -109,7 +98,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full apple-subcard text-xs font-medium text-white/80">
               <BeaconPulse color="#0A84FF" />
-              <span>Raspberry Pi 5 · Safety-First AI Robotics</span>
+              <span>Raspberry Pi 5 · Competition Robotics System</span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.06] text-white">
@@ -121,25 +110,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
             </h1>
 
             <p className="text-sm sm:text-base text-white/60 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              A local-first control portal and installable PWA for a four-wheel AI robot — uniting natural-language task planning, deterministic hardware safety, real-time telemetry, and an Apple Dark Liquid Glass interface.
+              Dedicated control portal and installable PWA built for our four-wheel AI robot — uniting natural-language task planning, deterministic hardware safety, real-time telemetry, and an Apple Dark Liquid Glass interface.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <button
                 type="button"
-                onClick={onEnterPreview}
-                className="w-full sm:w-auto h-12 px-7 rounded-full apple-btn-primary text-sm font-semibold flex items-center justify-center gap-2"
-              >
-                <span>Explore Live UI</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
                 onClick={onOpenLogin}
-                className="w-full sm:w-auto h-12 px-7 rounded-full apple-btn text-sm font-semibold text-white/90 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto h-12 px-8 rounded-full apple-btn-primary text-sm font-semibold flex items-center justify-center gap-2"
               >
                 <Lock className="w-4 h-4" />
-                <span>Sign In to Robot</span>
+                <span>Open Control Portal</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
@@ -152,7 +134,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
                 <ScanLoader className="w-5 h-4 rounded" color="#64D2FF" />
                 Vision Ready
               </span>
-              <span className="font-mono text-[#30D158]">21/21 pytest passed</span>
+              <span className="font-mono text-[#30D158]">21/21 Safety Tests Passed</span>
             </div>
           </div>
 
@@ -213,7 +195,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
           </div>
 
           <p className="text-xs text-white/45 max-w-xl mx-auto">
-            This public deployment hosts only the static UI showcase. Real motor-control endpoints stay authenticated on your trusted local network.
+            Private competition control interface with authenticated access over a trusted local network.
           </p>
         </div>
       </section>
@@ -223,26 +205,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onEnterPr
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
           <div className="flex items-center gap-2.5">
             <img src="/logo.png" alt="ACR Rover" className="w-6 h-6 rounded-lg object-cover" />
-            <span>ACR Robot Control Portal · Open-Source Safety-First Robotics</span>
+            <span>ACR Rover · Private Competition Robotics Project</span>
           </div>
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/pratikpt1304/acr-robot-portal"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-white transition flex items-center gap-1.5"
-            >
-              <Github className="w-3.5 h-3.5" />
-              Source Code
-            </a>
-            <button
-              type="button"
-              onClick={onEnterPreview}
-              className="text-[#64B5FF] hover:text-white transition font-medium"
-            >
-              Preview Portal →
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenLogin}
+            className="text-[#64B5FF] hover:text-white transition font-medium"
+          >
+            Sign In to Portal →
+          </button>
         </div>
       </footer>
     </div>
