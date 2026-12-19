@@ -7,8 +7,8 @@ let reconnectTimer: number | null = null;
 let manualClose = false;
 
 export function connectWebSocket(): void {
-  const token = useRobotStore.getState().token;
-  if (!token) return;
+  const { token, previewMode } = useRobotStore.getState();
+  if (!token || previewMode) return;
   manualClose = false;
   if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
     return;

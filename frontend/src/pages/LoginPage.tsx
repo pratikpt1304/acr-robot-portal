@@ -6,6 +6,7 @@ import { useRobotStore } from '../lib/store';
 
 export const LoginPage: React.FC = () => {
   const setAuth = useRobotStore((s) => s.setAuth);
+  const enterPreviewMode = useRobotStore((s) => s.enterPreviewMode);
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -19,7 +20,14 @@ export const LoginPage: React.FC = () => {
       const res = await api.login(username.trim(), password);
       setAuth(res.access_token, res.username);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+      const msg = err instanceof Error ? err.message : 'Login failed';
+      if (msg.includes('405')) {
+        setError(
+          'No robot backend is attached to this public static URL. Motor controls stay local on Raspberry Pi 5. Tap "Preview UI" below to explore the interface.'
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setBusy(false);
     }
@@ -79,6 +87,14 @@ export const LoginPage: React.FC = () => {
           >
             {busy ? <OrbitLoader className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
             {busy ? 'Signing in…' : 'Sign In'}
+          </button>
+
+          <button
+            type="button"
+            onClick={enterPreviewMode}
+            className="w-full h-11 rounded-full apple-btn text-xs font-medium text-white/80 hover:text-white"
+          >
+            Preview UI (No Backend Connected)
           </button>
         </form>
 

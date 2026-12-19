@@ -15,6 +15,7 @@ const USER_KEY = 'robot_portal_user';
 interface RobotStore {
   token: string | null;
   username: string | null;
+  previewMode: boolean;
   wsConnected: boolean;
   pingMs: number | null;
   robotStatus: RobotStatus | null;
@@ -29,6 +30,7 @@ interface RobotStore {
   activeTask: ActiveTask | null;
 
   setAuth: (token: string, username: string) => void;
+  enterPreviewMode: () => void;
   clearAuth: () => void;
   setWsConnected: (connected: boolean) => void;
   setPingMs: (ms: number) => void;
@@ -47,6 +49,7 @@ interface RobotStore {
 export const useRobotStore = create<RobotStore>((set) => ({
   token: sessionStorage.getItem(TOKEN_KEY),
   username: sessionStorage.getItem(USER_KEY),
+  previewMode: false,
   wsConnected: false,
   pingMs: null,
   robotStatus: null,
@@ -63,12 +66,20 @@ export const useRobotStore = create<RobotStore>((set) => ({
   setAuth: (token, username) => {
     sessionStorage.setItem(TOKEN_KEY, token);
     sessionStorage.setItem(USER_KEY, username);
-    set({ token, username });
+    set({ token, username, previewMode: false });
+  },
+  enterPreviewMode: () => {
+    set({
+      token: 'preview-no-backend',
+      username: 'preview',
+      previewMode: true,
+      wsConnected: false,
+    });
   },
   clearAuth: () => {
     sessionStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(USER_KEY);
-    set({ token: null, username: null, wsConnected: false });
+    set({ token: null, username: null, previewMode: false, wsConnected: false });
   },
   setWsConnected: (wsConnected) => set({ wsConnected }),
   setPingMs: (pingMs) => set({ pingMs }),

@@ -13,7 +13,10 @@ import type {
 } from './types';
 
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = useRobotStore.getState().token;
+  const { token, previewMode } = useRobotStore.getState();
+  if (previewMode && path !== '/auth/login') {
+    throw new Error('UI Preview mode — no robot backend connected.');
+  }
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...((init.headers as Record<string, string>) || {}),
