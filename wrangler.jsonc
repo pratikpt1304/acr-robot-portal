@@ -2,8 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "acr",
   "compatibility_date": "2026-01-01",
+  "workers_dev": true,
   "build": {
-    "command": "npm --prefix frontend ci && npm --prefix frontend run build"
+    "command": "npm --prefix frontend install && npm --prefix frontend run build"
   },
   "assets": {
     "directory": "./frontend/dist",
