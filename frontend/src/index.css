@@ -8,16 +8,102 @@
 
 body {
   background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 75% 45% at 15% -10%, rgba(10, 132, 255, 0.24), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 90% 15%, rgba(94, 92, 230, 0.18), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 80% 95%, rgba(48, 209, 88, 0.10), transparent 65%),
-    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(100, 210, 255, 0.08), transparent 60%);
-  background-attachment: fixed;
   color: #f5f5f7;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Living ambient aurora orbs behind frosted glass */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(110px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+body::before {
+  width: 56vw;
+  height: 56vw;
+  top: -20vw;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.55) 0%, rgba(94, 92, 230, 0.25) 55%, transparent 75%);
+  animation: aurora-drift-1 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 50vw;
+  height: 50vw;
+  bottom: -18vw;
+  right: -12vw;
+  background: radial-gradient(circle, rgba(48, 209, 88, 0.30) 0%, rgba(100, 210, 255, 0.22) 55%, transparent 75%);
+  animation: aurora-drift-2 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
+  100% { transform: translate3d(3vw, 12vh, 0) scale(0.96); }
+}
+
+@keyframes aurora-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-10vw, -5vh, 0) scale(1.1); }
+  100% { transform: translate3d(-4vw, -10vh, 0) scale(0.95); }
+}
+
+@keyframes page-enter {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateY(14px) rotateX(2.5deg) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: perspective(900px) translateY(0px) rotateX(3deg) rotateY(-5deg);
+  }
+  50% {
+    transform: perspective(900px) translateY(-10px) rotateX(-3deg) rotateY(5deg);
+  }
+}
+
+@keyframes rover-wheel-spin {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(360deg); }
+}
+
+@keyframes radar-pulse {
+  0% { transform: scale(0.7); opacity: 0.7; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes btn-shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.animate-page-in {
+  animation: page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-3d {
+  animation: float-3d 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-radar-pulse {
+  animation: radar-pulse 2.2s ease-out infinite;
 }
 
 .tabular-nums {
@@ -25,17 +111,27 @@ body {
 }
 
 @layer components {
-  /* True Apple Dark Liquid Glass Card */
+  /* True Apple Dark Liquid Glass Card with subtle 3D hover lift */
   .apple-card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 100%);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.088) 0%, rgba(255, 255, 255, 0.03) 100%);
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
     border: 1px solid rgba(255, 255, 255, 0.13);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.18),
       inset 0 -1px 0 rgba(255, 255, 255, 0.03),
       0 18px 40px rgba(0, 0, 0, 0.45);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
     @apply rounded-2xl;
+  }
+
+  .apple-card-3d:hover {
+    transform: perspective(1000px) translateY(-3px) rotateX(1.2deg);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 26px 52px rgba(0, 0, 0, 0.55),
+      0 0 24px rgba(10, 132, 255, 0.10);
   }
 
   /* Nested Frosted Glass Tile */
@@ -45,12 +141,13 @@ body {
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.09);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     @apply rounded-xl;
   }
 
   /* Frosted Header / Sidebar Chrome */
   .apple-glass {
-    background: rgba(16, 16, 20, 0.58);
+    background: rgba(16, 16, 20, 0.56);
     backdrop-filter: blur(32px) saturate(190%);
     -webkit-backdrop-filter: blur(32px) saturate(190%);
     border-color: rgba(255, 255, 255, 0.11);
@@ -58,6 +155,8 @@ body {
 
   /* Liquid Glass Neutral Button */
   .apple-btn {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -65,54 +164,84 @@ body {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.25),
       0 6px 18px rgba(0, 0, 0, 0.30);
-    @apply transition-all duration-150 active:scale-[0.96];
+    @apply transition-all duration-150 active:scale-[0.95];
   }
   .apple-btn:hover:not(:disabled) {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%);
-    border-color: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
   }
 
-  /* Liquid Glass Primary (Apple Blue) Button */
+  /* Liquid Glass Primary (Apple Blue) Button with subtle specular shimmer */
   .apple-btn-primary {
-    background: linear-gradient(180deg, rgba(41, 151, 255, 0.88) 0%, rgba(10, 132, 255, 0.78) 100%);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(41, 151, 255, 0.90) 0%, rgba(10, 132, 255, 0.78) 100%);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.40),
-      0 8px 24px rgba(10, 132, 255, 0.35);
-    @apply text-white transition-all duration-150 active:scale-[0.96];
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 8px 24px rgba(10, 132, 255, 0.38);
+    @apply text-white transition-all duration-150 active:scale-[0.95];
+  }
+  .apple-btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: btn-shimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
   }
   .apple-btn-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, rgba(70, 168, 255, 0.94) 0%, rgba(25, 142, 255, 0.86) 100%);
+    background: linear-gradient(180deg, rgba(70, 168, 255, 0.95) 0%, rgba(25, 142, 255, 0.86) 100%);
+    transform: translateY(-1px);
   }
 
   /* Liquid Glass Danger (Apple Red) Button */
   .apple-btn-danger {
-    background: linear-gradient(180deg, rgba(255, 90, 80, 0.90) 0%, rgba(255, 69, 58, 0.82) 100%);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 90, 80, 0.92) 0%, rgba(255, 69, 58, 0.82) 100%);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.38),
       0 8px 24px rgba(255, 69, 58, 0.42);
-    @apply text-white transition-all duration-150 active:scale-[0.96];
+    @apply text-white transition-all duration-150 active:scale-[0.95];
   }
   .apple-btn-danger:hover:not(:disabled) {
-    background: linear-gradient(180deg, rgba(255, 108, 99, 0.95) 0%, rgba(255, 79, 68, 0.88) 100%);
+    background: linear-gradient(180deg, rgba(255, 108, 99, 0.96) 0%, rgba(255, 79, 68, 0.88) 100%);
+    transform: translateY(-1px);
   }
 
   /* Liquid Glass Amber Warning Button */
   .apple-btn-warn {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(180deg, rgba(255, 179, 64, 0.35) 0%, rgba(255, 159, 10, 0.22) 100%);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 179, 64, 0.45);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    @apply text-[#FFD27F] transition-all duration-150 active:scale-[0.96];
+    @apply text-[#FFD27F] transition-all duration-150 active:scale-[0.95];
   }
   .apple-btn-warn:hover:not(:disabled) {
     background: linear-gradient(180deg, rgba(255, 179, 64, 0.45) 0%, rgba(255, 159, 10, 0.30) 100%);
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .animate-page-in,
+  .animate-float-3d,
+  .animate-radar-pulse,
+  .apple-btn-primary::after {
+    animation: none !important;
   }
 }
 

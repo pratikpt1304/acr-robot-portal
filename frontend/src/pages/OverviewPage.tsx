@@ -1,6 +1,7 @@
 import React from 'react';
 import { BatteryCharging, Camera, OctagonAlert, Radar, ShieldCheck, Wifi } from 'lucide-react';
 import { LogTable } from '../components/LogTable';
+import { Rover3DModel } from '../components/Rover3DModel';
 import { StatCard } from '../components/StatCard';
 import { useRobotStore } from '../lib/store';
 
@@ -94,9 +95,14 @@ export const OverviewPage: React.FC = () => {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-6 gap-5">
+        {/* Interactive 3D Rover Digital Twin */}
+        <div className="lg:col-span-2">
+          <Rover3DModel />
+        </div>
+
         {/* Small Camera Preview */}
-        <div className="lg:col-span-2 apple-card p-5 space-y-3">
+        <div className="lg:col-span-2 apple-card apple-card-3d p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
               <Camera className="w-4 h-4 text-cyan-400" />
@@ -123,7 +129,7 @@ export const OverviewPage: React.FC = () => {
         </div>
 
         {/* Last 5 Events */}
-        <div className="lg:col-span-3 apple-card p-5 space-y-3">
+        <div className="lg:col-span-2 apple-card apple-card-3d p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-200">Recent Events</h2>
             <span className="text-[11px] font-mono text-slate-400">Last 5</span>

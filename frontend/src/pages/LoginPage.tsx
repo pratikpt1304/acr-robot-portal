@@ -31,7 +31,7 @@ export const LoginPage: React.FC = () => {
           <img
             src="/logo.png"
             alt="ACR Rover Logo"
-            className="w-20 h-20 rounded-2xl mx-auto object-cover shadow-2xl shadow-[#0A84FF]/30 border border-white/15"
+            className="w-24 h-24 rounded-3xl mx-auto object-cover shadow-2xl shadow-[#0A84FF]/35 border border-white/15 animate-float-3d"
           />
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-white">ACR Rover</h1>

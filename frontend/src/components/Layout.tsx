@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Activity,
   BatteryCharging,
@@ -44,6 +44,7 @@ export const Layout: React.FC = () => {
   const setEvents = useRobotStore((s) => s.setEvents);
 
   const [moreOpen, setMoreOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     connectWebSocket();
@@ -169,7 +170,9 @@ export const Layout: React.FC = () => {
         )}
 
         <main className="flex-1 p-4 sm:p-8 pb-28 lg:pb-10 max-w-7xl w-full mx-auto">
-          <Outlet />
+          <div key={location.pathname} className="animate-page-in">
+            <Outlet />
+          </div>
         </main>
 
         {/* Mobile iOS Frosted Tab Bar (5 primary items: Overview, Drive, Assistant, Camera, More) */}

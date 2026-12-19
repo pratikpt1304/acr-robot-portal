@@ -27,7 +27,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   icon,
 }) => {
   return (
-    <div className="apple-card p-5 flex flex-col gap-2.5 transition hover:border-white/15">
+    <div className="apple-card apple-card-3d p-5 flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-medium uppercase tracking-wider text-white/50 flex items-center gap-1.5">
           {icon}
