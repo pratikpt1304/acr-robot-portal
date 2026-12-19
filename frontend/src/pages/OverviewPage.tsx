@@ -1,6 +1,7 @@
 import React from 'react';
 import { BatteryCharging, Camera, OctagonAlert, Radar, ShieldCheck, Wifi } from 'lucide-react';
 import { LogTable } from '../components/LogTable';
+import { ScanLoader } from '../components/Loaders';
 import { Rover3DModel } from '../components/Rover3DModel';
 import { StatCard } from '../components/StatCard';
 import { useRobotStore } from '../lib/store';
@@ -112,15 +113,18 @@ export const OverviewPage: React.FC = () => {
               {status?.camera_status === 'ok' ? 'SIM FEED' : 'UNAVAILABLE'}
             </span>
           </div>
-          <div className="aspect-video rounded-lg overflow-hidden border border-slate-800 bg-surface-0 flex items-center justify-center">
-            {token ? (
+          <div className="aspect-video rounded-xl overflow-hidden border border-white/[0.08] bg-black/50 flex items-center justify-center">
+            {token && status?.camera_status === 'ok' ? (
               <img
                 src={`/video?token=${encodeURIComponent(token)}`}
                 alt="Robot camera preview"
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-xs text-slate-500">Camera stream unavailable</span>
+              <div className="flex flex-col items-center gap-2 text-center p-4">
+                <ScanLoader className="w-12 h-9" color="#FF453A" />
+                <span className="text-xs text-white/50">Camera unavailable</span>
+              </div>
             )}
           </div>
           <p className="text-[11px] text-slate-500">

@@ -20,7 +20,8 @@ export const DrivePage: React.FC = () => {
   const holdTimerRef = useRef<number | null>(null);
   const vectorRef = useRef<{ lin: number; ang: number } | null>(null);
 
-  const disabled = Boolean(status?.estop_latched) || status?.mode !== 'manual';
+  const currentMode = status?.mode ?? 'manual';
+  const disabled = Boolean(status?.estop_latched) || currentMode !== 'manual';
 
   const sendStop = useCallback(async () => {
     if (holdTimerRef.current !== null) {
@@ -139,10 +140,10 @@ export const DrivePage: React.FC = () => {
           </div>
         )}
 
-        {status?.mode !== 'manual' && !status?.estop_latched && (
+        {currentMode !== 'manual' && !status?.estop_latched && (
           <div className="rounded-lg border border-amber-500/40 bg-amber-950/40 p-3 text-xs text-amber-200 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
-            <span>Manual UI drive is disabled while in <strong>{status?.mode}</strong> mode. Switch to Manual to drive.</span>
+            <span>Manual UI drive is disabled while in <strong>{currentMode}</strong> mode. Switch to Manual to drive.</span>
           </div>
         )}
 

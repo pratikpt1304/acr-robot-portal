@@ -11,7 +11,8 @@ const faultBadge: Record<FaultKind, { label: string; cls: string }> = {
 };
 
 export const MotorsPage: React.FC = () => {
-  const motors = useRobotStore((s) => s.telemetry?.motors ?? []);
+  const telemetry = useRobotStore((s) => s.telemetry);
+  const motors = telemetry?.motors ?? [];
 
   return (
     <div className="space-y-6">
@@ -22,7 +23,36 @@ export const MotorsPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {motors.length === 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {(['FL', 'FR', 'RL', 'RR'] as const).map((id) => (
+            <div key={id} className="apple-card apple-card-3d p-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-white/[0.08] text-white/50 flex items-center justify-center">
+                    <Gauge className="w-4 h-4" />
+                  </div>
+                  <span className="text-lg font-semibold tracking-tight text-white">Motor {id}</span>
+                </div>
+                <span className="text-[11px] font-semibold px-3 py-1 rounded-full border bg-white/[0.08] text-white/60 border-white/10">
+                  Unavailable
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {['Commanded', 'Encoder RPM', 'Current', 'Temperature'].map((label) => (
+                  <div key={label} className="apple-subcard p-3.5">
+                    <span className="text-[11px] font-medium text-white/45 block">{label}</span>
+                    <span className="text-lg font-semibold tracking-tight text-white/50 mt-0.5 block">
+                      Unavailable
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {motors.map((m) => {
           const badge = faultBadge[m.fault_kind];
           return (
@@ -74,7 +104,8 @@ export const MotorsPage: React.FC = () => {
             </div>
           );
         })}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
