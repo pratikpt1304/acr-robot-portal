@@ -18,28 +18,39 @@ export const SensorsPage: React.FC = () => {
           <Radar className="w-4 h-4 text-cyan-400" />
           Obstacle Distance Sensors
         </h2>
-        {(sensors?.distances ?? []).map((d) => {
-          const val = d.distance_cm.value;
-          const pct = val !== null ? Math.min(100, (val / 200) * 100) : 0;
-          const danger = val !== null && val < d.threshold_cm;
-          return (
-            <div key={d.name} className="space-y-1.5">
-              <div className="flex justify-between text-xs">
-                <span className="uppercase font-medium text-slate-300">{d.name} sensor</span>
-                <span className={`font-mono tabular-nums ${danger ? 'text-red-400' : 'text-cyan-300'}`}>
-                  {val !== null ? `${val.toFixed(1)} cm` : 'Unavailable'}
-                </span>
-              </div>
-              <div className="h-3 rounded-full bg-surface-2 overflow-hidden border border-slate-800">
-                <div
-                  className={`h-full transition-all duration-150 ${danger ? 'bg-red-500' : 'bg-cyan-500'}`}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <p className="text-[11px] text-slate-500">Interlock stop threshold: {d.threshold_cm} cm</p>
+        {(sensors?.distances ?? []).length === 0 ? (
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs">
+              <span className="uppercase font-medium text-white/60">Front sensor</span>
+              <span className="font-mono text-white/45">Unavailable</span>
             </div>
-          );
-        })}
+            <div className="h-3 rounded-full bg-white/[0.06] overflow-hidden border border-white/[0.08]" />
+            <p className="text-[11px] text-white/40">No distance sensor connected. Interlock triggers below 35 cm when connected.</p>
+          </div>
+        ) : (
+          (sensors?.distances ?? []).map((d) => {
+            const val = d.distance_cm.value;
+            const pct = val !== null ? Math.min(100, (val / 200) * 100) : 0;
+            const danger = val !== null && val < d.threshold_cm;
+            return (
+              <div key={d.name} className="space-y-1.5">
+                <div className="flex justify-between text-xs">
+                  <span className="uppercase font-medium text-slate-300">{d.name} sensor</span>
+                  <span className={`font-mono tabular-nums ${danger ? 'text-red-400' : 'text-cyan-300'}`}>
+                    {val !== null ? `${val.toFixed(1)} cm` : 'Unavailable'}
+                  </span>
+                </div>
+                <div className="h-3 rounded-full bg-surface-2 overflow-hidden border border-slate-800">
+                  <div
+                    className={`h-full transition-all duration-150 ${danger ? 'bg-red-500' : 'bg-cyan-500'}`}
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+                <p className="text-[11px] text-slate-500">Interlock stop threshold: {d.threshold_cm} cm</p>
+              </div>
+            );
+          })
+        )}
       </div>
 
       {/* IMU */}

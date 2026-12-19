@@ -33,23 +33,23 @@ export const SystemPage: React.FC = () => {
         <StatCard
           label="CPU Temperature"
           value={sys?.cpu_temp_c.value !== null && sys?.cpu_temp_c.value !== undefined ? sys.cpu_temp_c.value.toFixed(1) : 'Unavailable'}
-          unit={sys?.cpu_temp_c.value !== null ? '°C' : undefined}
+          unit={sys?.cpu_temp_c.value !== null && sys?.cpu_temp_c.value !== undefined ? '°C' : undefined}
           icon={<Cpu className="w-3.5 h-3.5" />}
         />
         <StatCard
           label="CPU Load"
           value={sys?.cpu_load_pct.value !== null && sys?.cpu_load_pct.value !== undefined ? sys.cpu_load_pct.value.toFixed(1) : 'Unavailable'}
-          unit={sys?.cpu_load_pct.value !== null ? '%' : undefined}
+          unit={sys?.cpu_load_pct.value !== null && sys?.cpu_load_pct.value !== undefined ? '%' : undefined}
         />
         <StatCard
           label="Memory Used"
           value={sys?.memory_used_pct.value !== null && sys?.memory_used_pct.value !== undefined ? sys.memory_used_pct.value.toFixed(1) : 'Unavailable'}
-          unit={sys?.memory_used_pct.value !== null ? '%' : undefined}
+          unit={sys?.memory_used_pct.value !== null && sys?.memory_used_pct.value !== undefined ? '%' : undefined}
         />
         <StatCard
           label="Storage Used"
           value={sys?.storage_used_pct.value !== null && sys?.storage_used_pct.value !== undefined ? sys.storage_used_pct.value.toFixed(1) : 'Unavailable'}
-          unit={sys?.storage_used_pct.value !== null ? '%' : undefined}
+          unit={sys?.storage_used_pct.value !== null && sys?.storage_used_pct.value !== undefined ? '%' : undefined}
           subtext={`Version: ${sys?.software_version ?? '—'}`}
         />
       </div>
@@ -57,6 +57,9 @@ export const SystemPage: React.FC = () => {
       {/* Services */}
       <div className="apple-card p-6 space-y-3">
         <h2 className="text-sm font-semibold text-slate-200">Service Status</h2>
+        {(sys?.services ?? []).length === 0 ? (
+          <p className="text-xs text-white/45">No backend connected — service health is unavailable.</p>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {(sys?.services ?? []).map((svc) => (
             <div key={svc.name} className="rounded-lg bg-surface-2 border border-slate-800 p-3 space-y-1">
@@ -78,6 +81,7 @@ export const SystemPage: React.FC = () => {
             </div>
           ))}
         </div>
+        )}
       </div>
 
       {/* Logs */}

@@ -54,11 +54,11 @@ export const ModeSelector: React.FC = () => {
               key={m.id}
               type="button"
               onClick={() => handleSelect(m.id)}
-              className={`relative z-10 min-h-[44px] rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-200 ${
+              className={`relative z-10 min-h-[44px] rounded-xl px-1.5 sm:px-3 py-2 flex items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
                 active ? 'text-white' : 'text-white/60 hover:text-white/90'
               }`}
             >
-              {m.icon}
+              <span className="shrink-0">{m.icon}</span>
               <span>{m.label}</span>
             </button>
           );
