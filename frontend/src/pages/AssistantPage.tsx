@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bot, CheckCircle2, Mic, Send, ShieldAlert, XCircle } from 'lucide-react';
-import { BounceDots, WaveEqualizer } from '../components/Loaders';
+import { CheckCircle2, Mic, Send, ShieldAlert, XCircle } from 'lucide-react';
+import { BounceDots, NeuralMesh, SparklePulse, WaveEqualizer } from '../components/Loaders';
 import { api } from '../lib/api';
 import { useRobotStore } from '../lib/store';
 import type { ActiveTask, AssistantMessage } from '../lib/types';
@@ -144,7 +144,7 @@ export const AssistantPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-xl font-semibold text-slate-100 flex items-center gap-2">
-            <Bot className="w-5 h-5 text-cyan-400" />
+            <SparklePulse className="w-5 h-5" color="#0A84FF" />
             AI Assistant
           </h1>
           <p className="text-xs text-slate-400">
@@ -173,9 +173,10 @@ export const AssistantPage: React.FC = () => {
         <div className="xl:col-span-2 apple-card flex flex-col h-[540px] overflow-hidden">
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.length === 0 && (
-              <div className="text-sm text-slate-500 text-center py-10 space-y-2">
+              <div className="text-sm text-white/50 text-center py-10 space-y-3 flex flex-col items-center">
+                <NeuralMesh className="w-20 h-14" color="#0A84FF" />
                 <p>Ask about battery, motor health, camera detections, or give a safe bounded command.</p>
-                <p className="text-xs">Try &ldquo;go forward a bit&rdquo; to see ambiguity protection in action.</p>
+                <p className="text-xs text-white/35">Try &ldquo;go forward a bit&rdquo; to see ambiguity protection in action.</p>
               </div>
             )}
 

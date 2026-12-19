@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, Crosshair, Eye, EyeOff } from 'lucide-react';
-import { ScanLoader } from '../components/Loaders';
+import { Crosshair, Eye, EyeOff } from 'lucide-react';
+import { ApertureSpinner, VisionScanBrackets } from '../components/Loaders';
 import { useRobotStore } from '../lib/store';
 
 export const CameraPage: React.FC = () => {
@@ -52,7 +52,7 @@ export const CameraPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-slate-100 flex items-center gap-2">
-            <Camera className="w-5 h-5 text-cyan-400" />
+            <ApertureSpinner className="w-5 h-5" color="#64D2FF" />
             Camera &amp; Perception
           </h1>
           <p className="text-xs text-slate-400">
@@ -100,7 +100,7 @@ export const CameraPage: React.FC = () => {
               </>
             ) : (
               <div className="flex flex-col items-center text-center gap-3 p-6">
-                <ScanLoader className="w-16 h-12" color="#FF453A" />
+                <VisionScanBrackets className="w-16 h-16" color="#FF453A" />
                 <div className="space-y-1">
                   <p className="text-sm font-semibold text-[#FF6961]">Camera unavailable</p>
                   <p className="text-xs text-white/45">
